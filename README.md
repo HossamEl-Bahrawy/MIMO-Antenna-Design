@@ -1,23 +1,28 @@
-# Two-port diagonal square fractal antenna
+# Two-port diagonal square fractal MIMO antenna
 
-I led a four-person team at Benha National University working on a compact MIMO antenna for vehicular communications. We started with the diagonal square fractal design by [Rajpoot, Baghel and Swati](https://doi.org/10.1016/j.aeue.2025.156023) and explored how changes to the ground slots and feed geometry affected matching and coupling.
+*Communication Systems Engineering · Benha National University*
 
-| Earlier layout | Final model |
+For our team project, we studied a compact antenna for vehicular communications. We based the geometry on the [diagonal square fractal design by Rajpoot, Baghel and Swati](https://doi.org/10.1016/j.aeue.2025.156023). We wanted to find out where both ports were well matched and how much power coupled between them.
+
+## Antenna geometry
+
+| Transparent view | Radiator-side view |
 |:---:|:---:|
-| ![Translucent CST view of the fourth iteration](early-layout.png) | ![CST view of the two fractal radiators in the fifth iteration](antenna.png) |
-| Trial 4 · Layers shown together | Trial 5 · Radiator side |
+| ![Translucent CST view showing the overlapping antenna layers](early-layout.png) | ![Radiator side showing the two diagonal square fractal elements](antenna.png) |
 
-The board measures **45.44 × 20.41 mm**. We kept that footprint through the last two iterations. In trial 5 we added two open-ended stubs to the feed and adjusted the inset and slot dimensions. Several dimensions changed together, so the final sweep alone cannot tell us how much each change contributed.
+The transparent view shows how the layers line up. From the radiator side, you can see the stepped edges of the two elements and the narrow diagonal gap between them.
 
-## What the sweep showed
+The board measures **45.44 × 20.41 mm**. We adjusted the slots in the ground plane and the feed inset, and added two open-ended stubs. Since we changed several dimensions together, the sweep shows their combined effect.
 
-The deepest dip in S11 was **−45.20 dB at 8.689 GHz**. At that same frequency, S21 was −16.18 dB. The lower resonance tells a different story. At 6.064 GHz, S11 reached −25.27 dB, but S21 was only −10.87 dB. More power coupled into the second port there.
+## Matching and isolation
+
+We simulated the antenna from 5 to 12 GHz in CST Studio Suite 2022.4. The deepest dip in S11 was **−45.20 dB at 8.689 GHz**, where S21 reached −16.18 dB. At 6.064 GHz, S11 was −25.27 dB and S21 was −10.87 dB. More power coupled into the second port at that lower frequency.
 
 ![Simulated reflection and transmission at both ports from 5 to 12 GHz](response.png)
 
-## How much bandwidth did both ports share?
+## Bandwidth shared by both ports
 
-I counted consecutive points where **both S11 and S22 were below −10 dB**. The upper band covered more than twice the span of the lower one and maintained at least 15 dB of forward isolation throughout.
+We looked for consecutive frequency samples where **both S11 and S22 were below −10 dB**. The upper band was more than twice as wide as the lower one, with at least 15 dB of forward isolation across the band.
 
 | Frequency range | Sampled span | Lowest S11 | Minimum isolation from S21 |
 |:---|---:|---:|---:|
@@ -26,10 +31,8 @@ I counted consecutive points where **both S11 and S22 were below −10 dB**. The
 
 ![Close-up of S11 and S22 across the two shared matching bands](bands.png)
 
-The plots use 1,001 samples from the trial 5 time-domain simulation in CST Studio Suite 2022.4. The spacing is 7 MHz, so the table reports the first and last qualifying samples without interpolating the crossings. All results are simulated. Hardware measurements would be needed to check how the antenna performs after fabrication.
+The time-domain simulation produced 1,001 samples spaced 7 MHz apart. We used the first and last qualifying samples as band edges, without interpolation. All figures show simulation results. Verifying them would require measurements on a fabricated board.
 
 ## Reference
 
 Shalikram Rajpoot, Gaurav Singh Baghel and M. V. Swati. [Design of a compact, wideband, Diagonal Square Fractal MIMO antenna for vehicular communication](https://doi.org/10.1016/j.aeue.2025.156023). *International Journal of Electronics and Communications (AEÜ)*, 2025.
-
-**Hossam Ahmed El-Bahrawy** · Team lead · Communication Systems Engineering, Benha National University
