@@ -1,0 +1,19 @@
+parameter,description,value,unit
+a0,Core patch dimension,10.55,mm
+a1,First fractal iteration,5.33,mm
+yp,Ground slot offset from center,0,mm
+SL,Aperture slot length,17.50,mm
+Sw,Aperture slot width,2.10,mm
+fL,Feed line length,11.70,mm
+fw,Feed line width,2.86,mm
+pL,Parasitic element length,14.80,mm
+pw,Parasitic slot width,0.25,mm
+Psf,Parasitic element scale factor,0.61,dimensionless
+Sp,Slot position offset,0.95,mm
+SbL,Port section length,2.83,mm
+Sbw,Port section width,5.49,mm
+stub_l,Lower-band stub length,1.80,mm
+stub_l2,Upper-band stub length,1.20,mm
+stub_w,Width of both stubs,2.85,mm
+inset_width,Inset notch width,0.20,mm
+inset_depth,Inset notch depth,0.80,mm
