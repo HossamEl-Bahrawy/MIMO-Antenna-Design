@@ -1,6 +1,6 @@
 # Performance Analysis and Structural Enhancement of a Diagonal Square Fractal MIMO Antenna
 
-**Hossam Ahmed, Mohamed Hisham, Shahd Khaled**  
+**[Hossam Ahmed](https://github.com/HossamEl-Bahrawy), [Mohamed Hisham](https://github.com/MohamedElsadek3), [Shahd Khaled](https://github.com/Shahd-Khaled281)**  
 Department of Communication Engineering, Benha National University, Obour, Qalyobia
 
 We wanted to see how far we could tune a two-port antenna by changing its feeds and ground plane while keeping the board at **45.44 × 20.41 mm**. We reproduced the [published design](https://doi.org/10.1016/j.aeue.2025.156023) in CST Studio Suite 2022.4, then modified the geometry and compared the two simulations.
@@ -36,6 +36,20 @@ The original feed gave us little room to adjust the two resonances independently
 
 We changed several dimensions together. The comparison shows their combined effect on the antenna.
 
+## Simulation setup
+
+We set the far-field monitors at 5.9 and 9.5 GHz for the baseline design. After changing the feeds and ground plane, we moved the monitors to 6.1 and 8.7 GHz to follow the shifted resonances.
+
+| CST setting | Value from Section V of our report |
+|---|---|
+| Solver | Time-domain (FDTD) with a hexahedral mesh and PBA |
+| Boundaries | Open, with 30 mm of extra space on each side |
+| Mesh resolution | 25 steps per wavelength in the near field and 20 in the far field |
+| Edge refinement | Factor of 2.5 with four buffer lines |
+| Energy decay criterion | −40 dB |
+
+Section V describes a 4–12 GHz simulation range. The saved sweep we used for the bandwidth calculations starts at 5 GHz.
+
 ## Matching and isolation
 
 | Reproduced baseline | Modified antenna |
@@ -66,7 +80,7 @@ Table VI of our report lists −28 dB for S21 at 8.7 GHz. Figure 4 shows approxi
 
 ## Far-field performance
 
-We placed far-field monitors at 6.1 and 8.7 GHz. The cuts below show **Port 1 directivity** in the φ = 90° plane. The table reports **realized gain** for each port from Table V of our report.
+The cuts below show **Port 1 directivity** in the φ = 90° plane. The table reports **realized gain** for each port from Table V of our report.
 
 | 6.1 GHz | 8.7 GHz |
 |:---:|:---:|
